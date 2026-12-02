@@ -1,0 +1,14 @@
+[
+  {
+    "number":"116463","slug":"robertson-screw","title":"Screw","inventors":"Peter Lymburner Robertson","grant":"1909-02-02",
+    "description":"The square recess described by this Canadian screw patent helps identify the invention marked on a tool or fastener. Later manufacturers could keep using the design and the number.",
+    "datesNote":"CIPO identifies the title, number and grant year. Robertson’s company history supplies the day and month.",
+    "sources":[["Canadian Intellectual Property Office, A book of Canadian innovation","https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/book-canadian-innovation"],["Robertson Screw company history","https://www.marmonfasteners.com/robertson-screw/about/"]]
+  },
+  {
+    "number":"3738","slug":"woodward-evans-light","title":"Electric light","inventors":"Henry Woodward and Mathew Evans","filing":"1874","grant":"1874-08-03",
+    "description":"Woodward and Evans developed a lamp using a carbon burner in a gas-filled globe. Compare the Canadian number and the drawing when identifying a marking or a reference in an old catalogue.",
+    "datesNote":"The federal research and development report cites Library and Archives Canada’s filing year. The Benjamin Franklin American Inn of Court identifies the Canadian grant date in its review of lamp patents.",
+    "sources":[["Government of Canada report citing LAC patent 3738, page 2","https://publications.gc.ca/collections/collection_2011/ic/Iu4-149-2011-eng.pdf#page=2"],["Canadian grant cited in the Inn of Court materials, page 7","https://inns.innsofcourt.org/media/84274/final_program_materials.pdf#page=7"],["View the historical patent drawing","https://commons.wikimedia.org/wiki/File:Light_bulb_patent.jpg"]]
+  }
+]

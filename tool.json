@@ -1,7 +1,7 @@
 {
   "id": "patentattic",
   "title": "Patent Attic",
-  "description": "Look up Canadian pre-grant applications by title, applicant, IPC class or number, and explore older technology publications.",
+  "description": "Look up a stamped patent number, identify Canadian historical grants, and search the weekly pre-grant queue by applicant, title or classification.",
   "category": "disclosures",
   "tags": [
     "cipo",
@@ -10,7 +10,9 @@
     "computing",
     "networking",
     "electronics",
-    "photography"
+    "photography",
+    "historical grants",
+    "patent stamps"
   ],
   "icon": "lightbulb",
   "url": "/patentattic/",
@@ -19,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CIPO’s weekly pre-grant queue and 22 individually checked technology publications are searchable collections.",
+    "detail": "CIPO’s weekly pre-grant queue, 22 technology publications and two historical grants support exact Canadian number searches.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -36,5 +38,19 @@
         }
       }
     ]
-  }
+  },
+  "use_cases": [
+    {
+      "path": "date-my-find/",
+      "title": "Look up a stamped patent number"
+    },
+    {
+      "path": "date-my-find/robertson-screw/",
+      "title": "Robertson screw, Canadian patent 116463"
+    },
+    {
+      "path": "date-my-find/woodward-evans-light/",
+      "title": "Woodward and Evans electric light, Canadian patent 3738"
+    }
+  ]
 }

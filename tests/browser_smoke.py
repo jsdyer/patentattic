@@ -31,5 +31,21 @@ with ThreadingHTTPServer(("127.0.0.1",0), partial(SimpleHTTPRequestHandler,direc
         assert page.locator('#records article').count() > 0
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.goto(base + '/date-my-find/?country=CA&number=CA+116%2C463')
+        page.get_by_text('Grant date · 1909-02-02').wait_for()
+        page.locator('input[name="number"]').fill('CA3273590A1')
+        page.get_by_role('button',name='Find exact number').click()
+        page.get_by_text('Application publication date · 2025-11-29').wait_for()
+        page.select_option('[name="country"]','US')
+        page.locator('input[name="number"]').fill('975285')
+        page.get_by_role('button',name='Find exact number').click()
+        assert page.get_by_role('link',name='Open the original US patent PDF').get_attribute('href').endswith('/0975285')
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        static = browser.new_context(java_script_enabled=False)
+        view = static.new_page()
+        view.goto(base + '/date-my-find/robertson-screw/')
+        assert '1909-02-02' in view.locator('main').inner_text()
+        static.close()
+        assert not errors, errors
         browser.close()
     server.shutdown()

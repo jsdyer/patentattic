@@ -68,3 +68,11 @@ dialog::backdrop { background: #14211999; }
 #history li { margin-block: .3rem; }
 @media(max-width: 790px) { .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .filters label:first-child { grid-column: span 2; } }
 @media(max-width: 610px) { .hero, .records { grid-template-columns: 1fr; } .hero { align-items: start; } .snapshot { width: min(100%, 26rem); } .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .section-head h2 { flex-basis: 100%; } }
+
+.stamp-page { max-width: 54rem; }
+.stamp-page section + section { margin-top: 2rem; }
+.stamp-page form { display:flex; flex-wrap:wrap; align-items:end; gap:.8rem; }
+.stamp-page label { display:grid; gap:.35rem; }
+.stamp-page article { margin-block:1rem; padding:1rem; background:var(--card); border:1px solid var(--line); }
+.stamp-page dt { font-weight:bold; }
+.stamp-page dd { margin:0 0 .8rem; }

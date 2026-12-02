@@ -7,6 +7,7 @@ import re
 import shutil
 
 from pregrants import fetch_edition
+from stamps import write_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 CIPO = "https://cipo-opic.ic.gc.ca/opic-cipo/cpd/eng/introduction.html"
@@ -78,6 +79,7 @@ def main():
         "date": edition["updated"], "retrieved_at": edition["retrieved_at"], "count": edition["count"], "curated": len(records),
         "source": edition["workbook"], "sha256": edition["sha256"]
     }, indent=2))
+    write_pages(dist)
     print(f"CIPO pre-grant applications: {edition['count']} as of {edition['updated']}")
     print(f"Patent Attic: {len(records)} Canadian publications")
 

@@ -3,10 +3,12 @@
 [Search Patent Attic](https://coolcode.ca/patentattic/) by application number, applicant, title or IPC classification. The default collection is CIPO’s weekly pre-grant queue. A separate collection preserves 22 selected Canadian technology publications and their drawings.
 
 <!-- coolcode:guide -->
-Search 3016489 to inspect the Gearing System application in the November 17, 2026 pre-grant edition, or G01S to find applications in its IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. For the historical collection choose Selected technology publications and search Autofocus.
+Search 3016489 to inspect the Gearing System application in the November 17, 2026 pre-grant edition, or G01S to find applications in its IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus.
 <!-- /coolcode:guide -->
 
 The November 17 workbook contained 14,556 distinct applications. CIPO updates the queue as applications are processed, so a later edition may drop a number. Check the linked Canadian Patents Database record for later grants and status. A queue position is specific to that edition. The date displayed on a queue card is the final fee receipt date. Dates in the separate curated collection are publication dates.
+
+[Look up a stamp](https://coolcode.ca/patentattic/date-my-find/) by issuing country and exact number. Canadian matches cover the selected publications, the current weekly queue, and two historical grants with source-specific date labels. The [Robertson screw](https://coolcode.ca/patentattic/date-my-find/robertson-screw/) and [Woodward–Evans electric light](https://coolcode.ca/patentattic/date-my-find/woodward-evans-light/) each have a readable historical record. US utility numbers open the official USPTO document. Other countries and US design/reissue numbers are outside this finder. Historical grants are an editorial snapshot. A document date cannot establish the manufacture date of an individual object.
 
 ## Build and reproduce
 
