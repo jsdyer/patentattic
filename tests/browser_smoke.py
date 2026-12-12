@@ -35,14 +35,18 @@ with ThreadingHTTPServer(("127.0.0.1",0), partial(SimpleHTTPRequestHandler,direc
         page.locator('#families article').first.wait_for()
         page.fill('#family-query','snow & rain')
         assert 'snow+%26+rain' in page.locator('#worldwide').get_attribute('href')
-        page.fill('#family-query','')
+        page.locator('#family-filters button').click()
+        assert page.locator('#family-query').input_value() == ''
         if (root / 'dist/family-index.json').exists():
+            assert page.locator('#office-title').is_visible()
             page.locator('#office-title').click()
             page.locator('#office-bars button').first.click()
             assert page.locator('#family-office').input_value()
             assert page.locator('.pub-dates .match').count() > 0
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             page.locator('#family-filters button').click()
+            assert page.locator('#family-office').input_value() == ''
+            assert page.locator('.pub-dates .match').count() == 0
             page.locator('.pub-dates .baseline').first.wait_for()
         page.locator('#canada-tab').click()
         assert page.locator('#query').input_value() == 'autofocus'

@@ -67,6 +67,7 @@ function comparison(record, expanded) {
 function chart(matches) {
   const totals = new Map();
   for (const row of matches) {
+    if (!row.references.length) continue;
     for (const code of new Set(row.references.map(id => id.slice(0,2)))) {
       totals.set(code, (totals.get(code) || 0) + 1);
     }
@@ -99,11 +100,17 @@ function render() {
   const matches = office.value ? searchIndex(all, '', office.value) : all;
   const verified = matches.filter(item => item.checked).length;
   const first = (page - 1) * size;
-  byId('family-status').textContent = matches.length
-    ? count(matches.length) + (matches.length === 1 ? ' application' : ' applications') +
-      '  ·  ' + count(verified) + ' with saved publication dates, shown first'
-    : office.value ? 'No saved match for this office. Try all offices or search worldwide.'
+  const resultCount = count(matches.length) + (matches.length === 1 ? ' application' : ' applications');
+  let status = resultCount + ' with saved publication dates';
+  if (!matches.length) {
+    status = office.value ? 'No saved match for this office. Try all offices or search worldwide.'
       : 'No local matches. Try fewer words or search worldwide on Espacenet.';
+  } else if (!verified) {
+    status = resultCount + '  ·  No saved comparisons yet. Check any result on Espacenet.';
+  } else if (verified < matches.length) {
+    status = resultCount + '  ·  ' + count(verified) + ' with saved publication dates, shown first';
+  }
+  byId('family-status').textContent = status;
   byId('families').replaceChildren(...matches.slice(first, first + size)
     .map((record, i) => comparison(record, i === 0 || !!office.value)));
   pager.hidden = matches.length <= size;
@@ -145,7 +152,13 @@ function update() {
 field.addEventListener('input', update);
 office.addEventListener('change', update);
 byId('family-filters').addEventListener('submit', event => { event.preventDefault(); update(); });
-byId('family-filters').addEventListener('reset', () => { queueMicrotask(update); field.focus(); });
+byId('family-filters').addEventListener('reset', event => {
+  event.preventDefault();
+  field.value = '';
+  office.value = '';
+  update();
+  field.focus();
+});
 for (const [id,step] of [['family-next',1],['family-previous',-1]]) {
   byId(id).addEventListener('click', () => {
     page += step;
