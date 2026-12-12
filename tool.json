@@ -1,7 +1,7 @@
 {
   "id": "patentattic",
   "title": "Patent Attic",
-  "description": "Look up a stamped patent number, identify Canadian historical grants, and search the weekly pre-grant queue by applicant, title or classification.",
+  "description": "Look up a stamped patent number, search Canadian applications and compare publication dates across patent offices.",
   "category": "disclosures",
   "tags": [
     "cipo",
@@ -12,7 +12,10 @@
     "electronics",
     "photography",
     "historical grants",
-    "patent stamps"
+    "patent stamps",
+    "patent families",
+    "epo",
+    "espacenet"
   ],
   "icon": "lightbulb",
   "url": "/patentattic/",
@@ -21,7 +24,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CIPO’s weekly pre-grant queue, 22 technology publications and two historical grants support exact Canadian number searches.",
+    "detail": "CIPO’s weekly pre-grant queue, 22 technology publications and two historical grants support Canadian searches. A growing sample links Canadian applications to EPO patent families.",
     "cadence": "Weekly",
     "probes": [
       {

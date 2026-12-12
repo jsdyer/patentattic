@@ -1,4 +1,4 @@
-import { preGrantCatalog } from './pregrants.mjs';
+import { preGrantCatalog, loadQueue } from './pregrants.mjs';
 const ids = id => document.getElementById(id);
 const form = ids('filters');
 const facets = ['a', 'b', 'c'];
@@ -73,6 +73,13 @@ function card(record) {
   actions.append(detail);
   const source = link('Source ↗', record.links[0]?.url);
   if (source) actions.append(source);
+  const application = record.fields['Application number'];
+  if (application) {
+    const family = node('a', 'Patent family');
+    family.href = '?view=families&ca=' + application;
+    family.dataset.family = application;
+    actions.append(family);
+  }
   result.append(actions);
   return result;
 }
@@ -176,10 +183,12 @@ async function loadCollection() {
     : 'Trace a technology through selected applications and grants. Dates on these cards are publication dates.';
   try {
     if (!cache.has(key)) {
-      const response = await fetch(new URL(key + '.json', import.meta.url));
-      if (!response.ok) throw Error('Index unavailable');
-      const data = await response.json();
-      cache.set(key, key === 'pregrants' ? preGrantCatalog(data) : data);
+      if (key === 'pregrants') cache.set(key, preGrantCatalog(await loadQueue()));
+      else {
+        const response = await fetch(new URL(key + '.json', import.meta.url));
+        if (!response.ok) throw Error('Index unavailable');
+        cache.set(key, await response.json());
+      }
     }
     if (request === generation) setup(cache.get(key));
   } catch {

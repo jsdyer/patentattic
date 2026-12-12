@@ -76,3 +76,38 @@ dialog::backdrop { background: #14211999; }
 .stamp-page article { margin-block:1rem; padding:1rem; background:var(--card); border:1px solid var(--line); }
 .stamp-page dt { font-weight:bold; }
 .stamp-page dd { margin:0 0 .8rem; }
+
+.patent-views { display:flex; border-bottom:1px solid var(--line); margin-bottom:1.3rem; scroll-margin-top:4rem; }
+.patent-views a { text-decoration:none; padding:.65rem clamp(.5rem,2vw,1.25rem); font-weight:700; text-align:center; font-size:clamp(.84rem,2.7vw,1rem); }
+.patent-views a:hover { background:var(--wash); }
+.patent-views a[aria-current] { background:var(--coal); color:var(--signal); }
+#family-filters { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto; }
+#family-filters label:first-child { grid-column:auto; }
+.worldwide { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.35rem; font-size:.88rem; color:var(--muted); padding-block:.75rem; }
+.worldwide a, #families summary { color:var(--accent); font-weight:bold; }
+#family-status { font: .8rem/1.5 var(--mono); scroll-margin-top:5rem; }
+#families { display:grid; gap:.65rem; }
+#families summary { cursor:pointer; padding-block:.5rem; }
+#families .actions { margin-top:.5rem; }
+.pub-dates { margin:0 0 .65rem; padding:0; list-style:none; font-size:.9rem; }
+.pub-dates li { display:grid; grid-template-columns:7.5rem minmax(0,1fr) minmax(0,1fr) 9rem; padding:.55rem .4rem; gap:.3rem .7rem; border-top:1px solid var(--line); align-items:baseline; }
+.pub-dates time, .pub-dates a { font: .82rem/1.4 var(--mono); }
+.pub-dates strong { text-align:right; }
+.pub-dates .baseline { background:var(--wash); }
+.pub-dates .match { outline:2px solid var(--accent); }
+@media(max-width:750px) {
+  #family-filters { grid-template-columns:minmax(0,1fr) auto; }
+  #family-filters label:first-child { grid-column:1 / -1; }
+  .pub-dates li { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .pub-dates span { text-align:right; }
+  .pub-dates time, .pub-dates a { font-size:.76rem; }
+}
+
+#office-summary { background:var(--card); border:1px solid var(--line); padding:.6rem .75rem; }
+#office-summary summary { cursor:pointer; font-weight:700; color:var(--accent); }
+#office-summary p { font-size:.88rem; }
+#office-bars { display:grid; gap:.2rem; max-height:20rem; overflow:auto; padding:.35rem; }
+#office-bars button { display:grid; grid-template-columns:min(45%,14rem) minmax(0,1fr) 3.4rem; gap:.5rem; align-items:center; text-align:left; border-color:transparent; }
+#office-bars button[aria-pressed=true] { background:var(--wash); }
+#office-bars span:nth-child(2) { background:var(--accent); height:.7rem; }
+#office-bars strong { text-align:right; font:700 .83rem var(--mono); }

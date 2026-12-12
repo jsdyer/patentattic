@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Find a pending Canadian patent application by technology, applicant, or application number. Explore older technology publications and their drawings.">
+<meta name="description" content="Find a pending Canadian patent application by technology, applicant, or application number. Explore historical drawings and compare international publication dates.">
 <title>Canadian Patent Application Search · CoolCode</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.mjs" type="module"></script>
+<script src="families.mjs" type="module"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/patentattic/">
 </head>
@@ -19,11 +20,16 @@
     <a class="nav-link" href="https://cipo-opic.ic.gc.ca/opic-cipo/cpd/eng/introduction.html" target="_blank" rel="noopener noreferrer">Official source ↗</a>
   </nav>
   <div class="wrap hero">
-    <div><h1>Patent <span>Attic</span></h1><p>Find a pending Canadian patent application by technology, applicant, or application number. Explore older technology publications and their drawings.</p></div>
+    <div><h1>Patent <span>Attic</span></h1><p>Find a pending Canadian patent application by technology, applicant, or application number. Explore historical drawings and compare international publication dates.</p></div>
     <aside class="snapshot" aria-label="Index snapshot"><p>Source snapshot</p><strong id="coverage">Loading index…</strong><span id="updated"></span></aside>
   </div>
 </header>
 <main id="main" class="wrap">
+<nav class="patent-views" aria-label="Patent collections">
+  <a href="./" id="canada-tab" aria-current="page">Canadian patents</a>
+  <a href="?view=families" id="family-tab">Patent families</a>
+</nav>
+<div id="canada-view">
 <p><a href="./date-my-find/">Look up an exact stamped patent number</a> or read the <a href="./date-my-find/robertson-screw/">Robertson screw patent of 1909</a>.</p>
 <section aria-labelledby="search-heading">
   <div class="section-head"><h2 id="search-heading">Find an invention</h2><button type="button" id="export" disabled>Download CSV</button></div>
@@ -64,6 +70,43 @@
     <ol id="history-list"></ol>
   </section>
 </dialog>
+</div>
+<section id="family-view" aria-labelledby="family-heading" hidden>
+  <h2 id="family-heading" tabindex="-1">Where else was it published?</h2>
+  <p>A patent family groups related filings. Compare the first publication at each office with the date the Canadian application went public.</p>
+  <form id="family-filters" class="filters" role="search" aria-label="Patent families">
+    <label>Title, applicant, publication number or IPC code
+      <input type="search" id="family-query" autocomplete="off" placeholder="Search any term or number" maxlength="150">
+    </label>
+    <label>Also published by
+      <select id="family-office"><option value="">All offices</option></select>
+    </label>
+    <button type="reset">Reset</button>
+  </form>
+  <div class="worldwide">
+    <span>Beyond the Canadian index, send your search to the European Patent Office.</span>
+    <a id="worldwide" href="https://worldwide.espacenet.com/patent/search" target="_blank" rel="noopener noreferrer">Search worldwide on Espacenet ↗</a>
+  </div>
+  <details id="office-summary" hidden>
+    <summary id="office-title"></summary>
+    <p>Each bar counts Canadian applications linked to a publication from that office. An application can appear in many bars. Choose an office to narrow the results.</p>
+    <div id="office-bars"></div>
+  </details>
+  <p id="family-status" role="status">Loading publication dates…</p>
+  <div id="families"></div>
+  <nav id="family-pages" class="pagination" aria-label="Family results" hidden>
+    <button type="button" id="family-previous">← Previous</button>
+    <span id="family-page"></span>
+    <button type="button" id="family-next">Next →</button>
+  </nav>
+  <div class="source-section">
+    <h3>How to read the comparison</h3>
+    <p id="family-scope"></p>
+    <p>Each week we work through Canada’s pre-grant queue across technology classes. We keep earlier comparisons even when applications leave the queue. You can open any listed Canadian number in Espacenet to check for other publications.</p>
+    <p>Dates show when documents became public. They cannot tell you whether a patent was granted or still applies. The international route (WO) and regional offices such as the European Patent Office (EP) can cover many countries.</p>
+    <p>Sources include CIPO’s <a href="https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/patents/pre-grant-patent-applications-xlsx">weekly pre-grant queue</a> and the European Patent Office’s <a href="https://www.epo.org/en/service-support/ordering/terms-and-conditions/ops-terms-and-conditions">Open Patent Services</a>.</p>
+  </div>
+</section>
 </main>
 <footer class="dark"><div class="wrap"><a href="https://coolcode.ca/">← CoolCode workbench</a><a href="https://github.com/jsdyer/patentattic">Source code ↗</a> <a href="https://coolcode.ca/report/?tool=patentattic" referrerpolicy="no-referrer">Report an issue</a></div></footer>
 </body>

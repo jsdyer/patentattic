@@ -31,6 +31,27 @@ with ThreadingHTTPServer(("127.0.0.1",0), partial(SimpleHTTPRequestHandler,direc
         assert page.locator('#records article').count() > 0
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.locator('#family-tab').click()
+        page.locator('#families article').first.wait_for()
+        page.fill('#family-query','snow & rain')
+        assert 'snow+%26+rain' in page.locator('#worldwide').get_attribute('href')
+        page.fill('#family-query','')
+        if (root / 'dist/family-index.json').exists():
+            page.locator('#office-title').click()
+            page.locator('#office-bars button').first.click()
+            assert page.locator('#family-office').input_value()
+            assert page.locator('.pub-dates .match').count() > 0
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.locator('#family-filters button').click()
+            page.locator('.pub-dates .baseline').first.wait_for()
+        page.locator('#canada-tab').click()
+        assert page.locator('#query').input_value() == 'autofocus'
+        page.select_option('#collection','pregrants')
+        page.locator('[data-family]').first.click()
+        assert page.locator('#family-query').input_value().isdigit()
+        assert page.locator('#families article').count() == 1
+        page.go_back()
+        assert page.locator('#query').is_visible()
         page.goto(base + '/date-my-find/?country=CA&number=CA+116%2C463')
         page.get_by_text('Grant date · 1909-02-02').wait_for()
         page.locator('input[name="number"]').fill('CA3273590A1')

@@ -3,12 +3,22 @@
 [Search Patent Attic](https://coolcode.ca/patentattic/) by application number, applicant, title or IPC classification. The default collection is CIPO’s weekly pre-grant queue. A separate collection preserves 22 selected Canadian technology publications and their drawings.
 
 <!-- coolcode:guide -->
-Search 3016489 to inspect the Gearing System application in the November 17, 2026 pre-grant edition, or G01S to find applications in its IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus.
+Choose Patent families and search 3016489 to compare publication dates for the Gearing System in Canada and 11 other offices. Choose an office in the chart to filter comparisons, or use Espacenet to look up a different invention worldwide. In Canadian patents, enter G01S to find applications in that IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus.
 <!-- /coolcode:guide -->
 
 The November 17 workbook contained 14,556 distinct applications. CIPO updates the queue as applications are processed, so a later edition may drop a number. Check the linked Canadian Patents Database record for later grants and status. A queue position is specific to that edition. The date displayed on a queue card is the final fee receipt date. Dates in the separate curated collection are publication dates.
 
 [Look up a stamp](https://coolcode.ca/patentattic/date-my-find/) by issuing country and exact number. Canadian matches cover the selected publications, the current weekly queue, and two historical grants with source-specific date labels. The [Robertson screw](https://coolcode.ca/patentattic/date-my-find/robertson-screw/) and [Woodward–Evans electric light](https://coolcode.ca/patentattic/date-my-find/woodward-evans-light/) each have a readable historical record. US utility numbers open the official USPTO document. Other countries and US design/reissue numbers are outside this finder. Historical grants are an editorial snapshot. A document date cannot establish the manufacture date of an individual object.
+
+## International patent families
+
+Open [Patent families](https://coolcode.ca/patentattic/?view=families) for a local search of the current Canadian queue and retained comparisons. Try [CA 3016489](https://coolcode.ca/patentattic/?view=families&ca=3016489). Changing tabs keeps the original filters. Choosing the external Espacenet link sends the entered search to the European Patent Office. No public API proxy is required.
+
+The trusted main-branch Pages workflow supplies the GitHub Actions secrets `EPO_OPS_CONSUMER_KEY` and `EPO_OPS_CONSUMER_SECRET` only to `scripts/families.py`. The workflow uses OAuth client credentials at `POST https://ops.epo.org/3.2/auth/accesstoken` and checks `GET https://ops.epo.org/3.2/rest-services/family/publication/docdb/CA.{number}.A1`. It attempts up to 48 previously unseen CIPO application numbers per new edition in queue order, alternating among IPC sections. Requests are spaced by at least 2.25 seconds. A provider error or failed authorization preserves previous results. Rebuilding an already captured edition uses the saved comparisons.
+
+Each comparison requires a matching Canadian A1 publication. The index joins the CIPO number, title, applicant, IPC and edition to the Canadian publication date and the earliest dated publication identifier per other authority with an offset in days. Dates and offices reflect what was available when checked. Counts overlap between offices. WO and EP are publication routes that span countries. Missing matches or later changes are possible. No grant or legal status is inferred.
+
+A separate job with no OPS secrets commits the derived index to `web/family-index.json`. Raw OPS responses and tokens are never published. The existing Canadian CSV excludes the comparisons. See the European Patent Office’s [OPS terms](https://www.epo.org/en/service-support/ordering/terms-and-conditions/ops-terms-and-conditions) before reusing these comparisons in another tool.
 
 ## Build and reproduce
 

@@ -1,3 +1,13 @@
+let queue;
+export function loadQueue() {
+  queue ??= fetch(new URL('pregrants.json', import.meta.url))
+    .then(response => {
+      if (!response.ok) throw Error('Queue unavailable');
+      return response.json();
+    }).catch(error => { queue = undefined; throw error; });
+  return queue;
+}
+
 const sections = {
   A: 'A · Human necessities', B: 'B · Operations and transport', C: 'C · Chemistry and metallurgy',
   D: 'D · Textiles and paper', E: 'E · Fixed constructions', F: 'F · Mechanical engineering',
