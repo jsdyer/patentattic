@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      compared: ${{ steps.index.outputs.ready }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -33,6 +35,12 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_*.py' -v
           python3 scripts/build.py
           test -s dist/index.html
+      - name: Compare CIPO publications with EPO patent families
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          EPO_OPS_CONSUMER_KEY: ${{ secrets.EPO_OPS_CONSUMER_KEY }}
+          EPO_OPS_CONSUMER_SECRET: ${{ secrets.EPO_OPS_CONSUMER_SECRET }}
+        run: python3 scripts/families.py
       - name: Run application tests
         run: |
           shopt -s nullglob
@@ -47,6 +55,16 @@ jobs:
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --with-deps chromium
           python3 tests/browser_smoke.py
+      - name: Check for comparison index
+        id: index
+        run: if test -s dist/family-index.json; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Retain derived comparisons
+        if: github.ref == 'refs/heads/main' && hashFiles('dist/family-index.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: family-comparisons
+          path: dist/family-index.json
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -65,3 +83,28 @@ jobs:
       - name: Publish GitHub Pages
         id: publish
         uses: actions/deploy-pages@v5
+
+  retain:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.compared == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: family-comparisons
+          path: public-index
+      - name: Track verified family comparisons
+        run: |
+          cp public-index/family-index.json web/family-index.json
+          git add -- web/family-index.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Retain verified CIPO and EPO family comparisons'
+            git push origin HEAD:main
+          fi
