@@ -1,0 +1,27 @@
+name: Validate the historical Canadian patent files
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect the published IP Horizons master files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          import zipfile,shutil
+          for key in ['main_1_to_2000000','main_2000001_to_4000000','IPC_classification_1_to_2000000','IPC_classification_2000001_to_4000000']:
+              url = 'https://opic-cipo.ca/cipo/client_downloads/Patent_CSV_2024_10_11/PT_'+key+'_2024-10-11.zip'
+              with urlopen(url,timeout=110) as response, open('data.zip','wb') as f:
+                  shutil.copyfileobj(response,f)
+              with zipfile.ZipFile('data.zip') as z:
+                  archive=next(name for name in z.namelist() if name.lower().endswith('.csv'))
+                  print(archive,z.getinfo(archive).file_size)
+                  with z.open(archive) as file:
+                      print(file.readline(4096))
+                      print(file.readline(512))
+          PY
