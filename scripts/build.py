@@ -79,6 +79,7 @@ def main():
         "date": edition["updated"], "retrieved_at": edition["retrieved_at"], "count": edition["count"], "curated": len(records),
         "source": edition["workbook"], "sha256": edition["sha256"]
     }, indent=2))
+    shutil.copyfile(ROOT / 'data' / 'curated.json',dist / 'technology.json')
     write_pages(dist)
     print(f"CIPO pre-grant applications: {edition['count']} as of {edition['updated']}")
     print(f"Patent Attic: {len(records)} Canadian publications")

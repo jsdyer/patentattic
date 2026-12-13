@@ -1,27 +1,25 @@
-name: Validate the historical Canadian patent files
+name: Check the OECD historical patent edition
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs:
-  source:
+  compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
-      - name: Inspect the published IP Horizons master files
-        shell: bash
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compare the saved history with the published data
         run: |
-          set -euo pipefail
+          cp web/inventions.json /tmp/previous.json
+          python3 scripts/inventions.py
           python3 - <<'PY'
-          from urllib.request import urlopen
-          import zipfile,shutil
-          for key in ['main_1_to_2000000','main_2000001_to_4000000','IPC_classification_1_to_2000000','IPC_classification_2000001_to_4000000']:
-              url = 'https://opic-cipo.ca/cipo/client_downloads/Patent_CSV_2024_10_11/PT_'+key+'_2024-10-11.zip'
-              with urlopen(url,timeout=110) as response, open('data.zip','wb') as f:
-                  shutil.copyfileobj(response,f)
-              with zipfile.ZipFile('data.zip') as z:
-                  archive=next(name for name in z.namelist() if name.lower().endswith('.csv'))
-                  print(archive,z.getinfo(archive).file_size)
-                  with z.open(archive) as file:
-                      print(file.readline(4096))
-                      print(file.readline(512))
+          import json
+          a,b=[json.load(open(p)) for p in ('/tmp/previous.json','web/inventions.json')]
+          for k,v in b['series'].items():
+              previous=a['series'][k]['years']
+              changes=sum(1 for y,r in v['years'].items() if previous.get(y)!=r)
+              print(v['name'],changes,'new or revised years',len(set(previous)-set(v['years'])),'absent years')
           PY

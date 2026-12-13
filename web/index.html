@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Find a pending Canadian patent application by technology, applicant, or application number. Explore historical drawings and compare international publication dates.">
+<meta name="description" content="Find a pending Canadian patent application by technology, applicant, or application number. Explore Canadian inventions, technology trends and international patent families.">
 <title>Canadian Patent Application Search · CoolCode</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.mjs" type="module"></script>
@@ -20,15 +20,17 @@
     <a class="nav-link" href="https://cipo-opic.ic.gc.ca/opic-cipo/cpd/eng/introduction.html" target="_blank" rel="noopener noreferrer">Official source ↗</a>
   </nav>
   <div class="wrap hero">
-    <div><h1>Patent <span>Attic</span></h1><p>Find a pending Canadian patent application by technology, applicant, or application number. Explore historical drawings and compare international publication dates.</p></div>
+    <div><h1>Patent <span>Attic</span></h1><p>Find a pending Canadian patent application by technology, applicant, or application number. Explore Canadian inventions, technology trends and international patent families.</p></div>
     <aside class="snapshot" aria-label="Index snapshot"><p>Source snapshot</p><strong id="coverage">Loading index…</strong><span id="updated"></span></aside>
   </div>
 </header>
 <main id="main" class="wrap">
 <nav class="patent-views" aria-label="Patent collections">
   <a href="./" id="canada-tab" aria-current="page">Canadian patents</a>
+  <a href="?view=inventions" id="inventions-tab">Inventions through time</a>
   <a href="?view=families" id="family-tab">Patent families</a>
 </nav>
+<div id="inventions-view" hidden></div>
 <div id="canada-view">
 <p><a href="./date-my-find/">Look up an exact stamped patent number</a> or read the <a href="./date-my-find/robertson-screw/">Robertson screw patent of 1909</a>.</p>
 <section aria-labelledby="search-heading">

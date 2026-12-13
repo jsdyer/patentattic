@@ -1,3 +1,4 @@
+import {showHistory} from './inventions.mjs';
 import { loadQueue } from './pregrants.mjs';
 import { makeIndex, searchIndex, timeline, worldwide } from './family-model.mjs';
 
@@ -170,10 +171,15 @@ for (const [id,step] of [['family-next',1],['family-previous',-1]]) {
 function view() {
   const query = new URLSearchParams(location.search);
   const family = query.get('view') === 'families';
-  byId('family-view').hidden = !family;
-  byId('canada-view').hidden = family;
-  byId(family ? 'family-tab' : 'canada-tab').setAttribute('aria-current', 'page');
-  byId(family ? 'canada-tab' : 'family-tab').removeAttribute('aria-current');
+  const inventions=query.get('view')==='inventions';
+  const active=inventions?'inventions':family?'family':'canada';
+  for (const name of ['inventions','family','canada']){
+    byId(name+'-view').hidden=name!==active;
+    const tab=byId(name+'-tab');
+    if(name===active)tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  }
+  if(inventions)showHistory(query);
   if (family) {
     loading ??= load();
     const number = query.get('ca');
@@ -186,7 +192,7 @@ function view() {
 }
 
 byId('main').addEventListener('click', event => {
-  const link = event.target.closest('#family-tab, #canada-tab, [data-family]');
+  const link = event.target.closest('#inventions-tab, #family-tab, #canada-tab, [data-family]');
   if (!link || event.button || event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return;
   event.preventDefault();
   if (link.href !== location.href) history.pushState(null, '', link.href);

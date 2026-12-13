@@ -4,7 +4,15 @@
 
 <!-- coolcode:guide -->
 Choose Patent families and search 3016489 to compare publication dates for the Gearing System in Canada and 11 other offices. Choose an office in the chart to filter comparisons, or use Espacenet to look up a different invention worldwide. In Canadian patents, enter G01S to find applications in that IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus.
+Open Inventions through time. Compare telecommunications with computer technology, switch from US grants to patent families, and drag the year control. Follow an individual family to the publication documents.
 <!-- /coolcode:guide -->
+
+## Inventions through time
+
+[Explore the historical view](https://coolcode.ca/patentattic/?view=inventions). A dated OECD comparison uses Canada as the inventor location. The Technology fields view combines two related OECD classifications. Use one series at a time. The measures differ across patent offices, dates and family definitions. The field groups can overlap. Missing cells stay blank and fractional allocations are retained. Application and grant counts cannot establish commercial success.
+
+Run `python3 scripts/inventions.py` to produce a new edition from OECD SDMX. To reproduce a saved pair, pass a folder containing WIPO.raw and OECDSPECIFIC.raw. The two public requests and filters are in that script. No token or visitor input is sent. The same Canadian figures can inform a funding or science timeline. Historical examples are editorial selections from CIPO and the existing catalogue. These selections are separate from the OECD totals and weekly CIPO queue. The IP Horizons bulk archive could not be verified over TLS during this review and was excluded. Individual family dates are reused directly from this tool’s EPO comparisons.
+
 
 The November 17 workbook contained 14,556 distinct applications. CIPO updates the queue as applications are processed, so a later edition may drop a number. Check the linked Canadian Patents Database record for later grants and status. A queue position is specific to that edition. The date displayed on a queue card is the final fee receipt date. Dates in the separate curated collection are publication dates.
 

@@ -111,3 +111,30 @@ dialog::backdrop { background: #14211999; }
 #office-bars button[aria-pressed=true] { background:var(--wash); }
 #office-bars span:nth-child(2) { background:var(--accent); height:.7rem; }
 #office-bars strong { text-align:right; font:700 .83rem var(--mono); }
+
+.patent-views {flex-wrap:wrap}
+#inventions-view {overflow-wrap:anywhere;padding-bottom:2rem}
+#inventions-view h2 {font-size:clamp(1.6rem,3.7vw,2.7rem);line-height:1.08;margin:.6rem 0}
+.it-controls,.it-pair,.it-two {display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.it-controls {padding:1rem;background:var(--wash);margin-top:1.2rem}
+.it-controls select,#it-family-select {width:100%;max-width:100%;font-weight:400}
+.it-controls label {min-width:0}
+#it-panel {padding:clamp(.65rem,2vw,1.5rem);background:var(--card);border:1px solid var(--line);margin-bottom:1.2rem}
+#it-chart svg {width:100%;height:clamp(165px,24vw,240px);display:block;cursor:crosshair;touch-action:pan-y}
+.it-pair>* {border-top:4px solid #325f3a;padding:.45em 0;font-weight:700}
+.it-pair>*+* {border-top:4px dashed #9a4128;color:#89351e}
+.it-foot {display:flex;justify-content:space-between;align-items:center;gap:.6em;flex-wrap:wrap;margin:.7rem auto}
+#it-year {width:100%;display:block;accent-color:var(--accent);padding:0}
+#it-picked {font:700 1rem var(--mono)}
+.it-two {margin:1.2rem 0}
+.it-two>div,.it-list {background:var(--card);padding:1rem;border:1px solid var(--line)}
+.it-two h3,.it-list h3 {font-size:1.25rem;margin:.3rem 0 .7rem;line-height:1.25}
+#it-rank button {display:block;width:100%;margin:.4rem 0;text-align:left;background:linear-gradient(to right,#dcf0bf var(--frac),var(--card) var(--frac))}
+#it-rank button:hover {border-color:var(--ink)}
+#it-family {font-size:.94rem}
+.it-timeline {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem;margin-top:.9rem}
+.it-timeline article {padding:.9rem;background:var(--paper);border-left:3px solid var(--accent)}
+.it-timeline article a {display:block;font-weight:bold;line-height:1.4;margin:.4em 0}
+#inventions-view details {margin:1rem auto}
+#inventions-view summary {cursor:pointer;font-weight:700}
+@media(max-width:660px){.it-controls,.it-two {grid-template-columns:1fr}.patent-views a {flex:1 1 90px}.it-pair{gap:.65rem;font-size:.9rem}.it-controls select {font-size:.94rem}}
